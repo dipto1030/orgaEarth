@@ -59,8 +59,7 @@ export default function Contact() {
     defaultValues: { fullName: "", email: "", subject: "", message: "" },
   });
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log(values);
+  function onSubmit(_values: z.infer<typeof formSchema>) {
     toast({
       title: "Message Sent!",
       description: "We'll get back to you within 24 hours.",
