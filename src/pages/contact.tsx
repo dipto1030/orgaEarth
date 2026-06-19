@@ -22,6 +22,9 @@ import {
 } from "@/components/ui/select";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { motion } from "framer-motion";
+import { PageHeader } from "@/components/page-header";
+import { PageContainer } from "@/components/page-container";
+import { AnimatedCard } from "@/components/animated-card";
 
 const formSchema = z.object({
   fullName: z.string().min(2, "Name is required"),
@@ -69,41 +72,34 @@ export default function Contact() {
   }
 
   return (
-    <div className="bg-background min-h-screen py-10 sm:py-14 lg:py-24">
-      <div className="container mx-auto px-4 lg:px-8">
-        <div className="max-w-5xl mx-auto">
+    <PageContainer className="lg:py-24">
+      <div className="max-w-5xl mx-auto">
 
-          <div className="text-center mb-10 sm:mb-14">
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-foreground mb-4">
-              Get in Touch
-            </h1>
-            <p className="text-base sm:text-lg text-muted-foreground max-w-xl mx-auto leading-relaxed">
-              Questions about our products, an order, or wholesale? We'd love to hear from you.
-            </p>
-          </div>
+        <PageHeader
+          title="Get in Touch"
+          subtitle="Questions about our products, an order, or wholesale? We'd love to hear from you."
+        />
 
-          {/* Contact info — horizontal scroll on mobile */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5 mb-8 sm:mb-12">
-            {contactInfo.map((info, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.08 }}
-                className="bg-card p-5 rounded-2xl border border-card-border shadow-sm flex items-start gap-4"
-              >
-                <div className={`w-11 h-11 rounded-full flex items-center justify-center shrink-0 ${info.iconClass}`}>
-                  <info.icon size={22} />
-                </div>
-                <div>
-                  <h3 className="font-serif font-bold text-base mb-1">{info.title}</h3>
-                  {info.lines.map((line, j) => (
-                    <p key={j} className="text-muted-foreground text-sm leading-relaxed">{line}</p>
-                  ))}
-                </div>
-              </motion.div>
-            ))}
-          </div>
+        {/* Contact info — horizontal scroll on mobile */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5 mb-8 sm:mb-12">
+          {contactInfo.map((info, i) => (
+            <AnimatedCard
+              key={i}
+              index={i}
+              className="bg-card p-5 rounded-2xl border border-card-border shadow-sm flex items-start gap-4"
+            >
+              <div className={`w-11 h-11 rounded-full flex items-center justify-center shrink-0 ${info.iconClass}`}>
+                <info.icon size={22} />
+              </div>
+              <div>
+                <h3 className="font-serif font-bold text-base mb-1">{info.title}</h3>
+                {info.lines.map((line, j) => (
+                  <p key={j} className="text-muted-foreground text-sm leading-relaxed">{line}</p>
+                ))}
+              </div>
+            </AnimatedCard>
+          ))}
+        </div>
 
           {/* Form */}
           <motion.div
@@ -201,8 +197,7 @@ export default function Contact() {
             </Form>
           </motion.div>
 
-        </div>
       </div>
-    </div>
+    </PageContainer>
   );
 }
