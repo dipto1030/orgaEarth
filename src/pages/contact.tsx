@@ -1,5 +1,6 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
+import { useState } from "react";
 import * as z from "zod";
 import { useToast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
@@ -53,19 +54,34 @@ const contactInfo = [
 
 export default function Contact() {
   const { toast } = useToast();
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: { fullName: "", email: "", subject: "", message: "" },
   });
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log(values);
-    toast({
-      title: "Message Sent!",
-      description: "We'll get back to you within 24 hours.",
-    });
-    form.reset();
+  async function onSubmit(values: z.infer<typeof formSchema>) {
+    setIsSubmitting(true);
+    try {
+      // Placeholder for real API call — currently logs to console.
+      // Replace with: await fetch("/api/contact", { method: "POST", body: JSON.stringify(values) });
+      console.log("[Contact] Form submitted:", values);
+      toast({
+        title: "Message Sent!",
+        description: "We'll get back to you within 24 hours.",
+      });
+      form.reset();
+    } catch (error) {
+      console.error("[Contact] Submission failed:", error);
+      toast({
+        title: "Failed to send message",
+        description: "Something went wrong. Please try again or email us directly.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
@@ -192,10 +208,11 @@ export default function Contact() {
                 <Button
                   type="submit"
                   size="lg"
+                  disabled={isSubmitting}
                   className="w-full sm:w-auto rounded-full px-10 h-13 bg-primary hover:bg-primary/90 text-base font-semibold"
                   data-testid="button-contact-submit"
                 >
-                  Send Message
+                  {isSubmitting ? "Sending…" : "Send Message"}
                 </Button>
               </form>
             </Form>
