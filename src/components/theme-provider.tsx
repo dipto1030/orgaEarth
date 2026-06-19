@@ -7,15 +7,32 @@ interface ThemeContextValue {
   toggleTheme: () => void;
 }
 
-const ThemeContext = createContext<ThemeContextValue>({
-  theme: "light",
-  toggleTheme: () => {},
-});
+const STORAGE_KEY = "orgaearth-theme";
+
+const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
+
+function readStoredTheme(): Theme | null {
+  try {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    if (stored === "light" || stored === "dark") return stored;
+  } catch (e) {
+    console.warn("[ThemeProvider] Could not read from localStorage:", e);
+  }
+  return null;
+}
+
+function writeStoredTheme(theme: Theme) {
+  try {
+    localStorage.setItem(STORAGE_KEY, theme);
+  } catch (e) {
+    console.warn("[ThemeProvider] Could not write to localStorage:", e);
+  }
+}
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState<Theme>(() => {
     if (typeof window !== "undefined") {
-      const stored = localStorage.getItem("orgaearth-theme") as Theme | null;
+      const stored = readStoredTheme();
       if (stored) return stored;
       if (window.matchMedia("(prefers-color-scheme: dark)").matches) return "dark";
     }
@@ -29,7 +46,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     } else {
       root.classList.remove("dark");
     }
-    localStorage.setItem("orgaearth-theme", theme);
+    writeStoredTheme(theme);
   }, [theme]);
 
   const toggleTheme = () => setTheme((t) => (t === "light" ? "dark" : "light"));
@@ -42,5 +59,9 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 }
 
 export function useTheme() {
-  return useContext(ThemeContext);
+  const context = useContext(ThemeContext);
+  if (context === undefined) {
+    throw new Error("useTheme must be used within a ThemeProvider");
+  }
+  return context;
 }

@@ -2,8 +2,42 @@ import { Link } from "wouter";
 import { Instagram, Facebook, Twitter, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { useToast } from "@/hooks/use-toast";
+import { useState, type FormEvent } from "react";
 
 export function Footer() {
+  const { toast } = useToast();
+  const [isSubscribing, setIsSubscribing] = useState(false);
+
+  async function handleNewsletterSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+    const email = formData.get("newsletter-email") as string;
+
+    if (!email) return;
+
+    setIsSubscribing(true);
+    try {
+      // Placeholder for real API call.
+      // Replace with: await fetch("/api/newsletter", { method: "POST", body: JSON.stringify({ email }) });
+      console.log("[Newsletter] Subscribed:", email);
+      toast({
+        title: "Subscribed!",
+        description: "Thanks for signing up. Check your inbox for a welcome email.",
+      });
+      form.reset();
+    } catch (error) {
+      console.error("[Newsletter] Subscription failed:", error);
+      toast({
+        title: "Subscription failed",
+        description: "Something went wrong. Please try again later.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubscribing(false);
+    }
+  }
   return (
     <footer className="bg-primary text-primary-foreground pt-12 sm:pt-16 pb-8">
       <div className="container mx-auto px-4 lg:px-8">
@@ -74,11 +108,12 @@ export function Footer() {
             <p className="text-primary-foreground/75 text-sm mb-4 leading-relaxed">
               Subscribe for special offers, free giveaways, and wellness tips.
             </p>
-            <form className="flex flex-col sm:flex-row lg:flex-col gap-3" onSubmit={(e) => e.preventDefault()}>
+            <form className="flex flex-col sm:flex-row lg:flex-col gap-3" onSubmit={handleNewsletterSubmit}>
               <div className="relative flex-1">
                 <Mail className="absolute left-3 top-1/2 -translate-y-1/2 text-white/50" size={15} />
                 <Input
                   type="email"
+                  name="newsletter-email"
                   placeholder="Your email address"
                   className="pl-9 bg-white/10 border-white/20 text-white placeholder:text-white/40 rounded-full h-11 text-sm"
                   required
@@ -87,9 +122,10 @@ export function Footer() {
               </div>
               <Button
                 type="submit"
+                disabled={isSubscribing}
                 className="rounded-full bg-accent text-accent-foreground hover:bg-accent/90 font-semibold h-11 px-6 text-sm whitespace-nowrap"
               >
-                Subscribe
+                {isSubscribing ? "Subscribing…" : "Subscribe"}
               </Button>
             </form>
           </div>
