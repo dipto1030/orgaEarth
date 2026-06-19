@@ -1,8 +1,10 @@
 import { Link } from "wouter";
-import { Star, ShoppingCart } from "lucide-react";
+import { ShoppingCart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useCart } from "./cart-context";
 import { motion } from "framer-motion";
+import { StarRating } from "./star-rating";
+import { formatPrice } from "@/lib/utils";
 
 interface ProductCardProps {
   product: {
@@ -46,16 +48,9 @@ export function ProductCard({ product, index = 0 }: ProductCardProps) {
 
       <div className="p-4 sm:p-5 flex flex-col flex-1">
         {/* Stars */}
-        <div className="flex items-center gap-1 mb-2">
-          {[...Array(5)].map((_, i) => (
-            <Star
-              key={i}
-              size={15}
-              className={i < Math.floor(product.rating) ? "text-accent fill-accent" : "text-muted-foreground"}
-            />
-          ))}
+        <StarRating rating={product.rating} size={15} className="mb-2">
           <span className="text-xs text-muted-foreground ml-1">({product.reviews})</span>
-        </div>
+        </StarRating>
 
         <Link
           href={`/products/${product.slug}`}
@@ -70,7 +65,7 @@ export function ProductCard({ product, index = 0 }: ProductCardProps) {
 
         {/* Price + CTA */}
         <div className="flex items-center justify-between gap-3 mt-auto">
-          <span className="text-xl sm:text-2xl font-bold text-foreground">£{product.price.toFixed(2)}</span>
+          <span className="text-xl sm:text-2xl font-bold text-foreground">{formatPrice(product.price)}</span>
           <Button
             onClick={() => addToCart({ id: product.id, name: product.name, price: product.price, image: product.image })}
             className="rounded-full bg-primary hover:bg-primary/90 text-primary-foreground shadow-sm h-10 px-4 text-sm font-semibold gap-1.5 shrink-0"

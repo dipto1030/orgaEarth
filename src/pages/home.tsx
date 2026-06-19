@@ -5,6 +5,8 @@ import { ProductCard } from "@/components/product-card";
 import { products } from "@/lib/data";
 import { motion } from "framer-motion";
 import heroImg from "@/assets/images/moringa.png";
+import { SectionContainer } from "@/components/section-container";
+import { AnimatedCard } from "@/components/animated-card";
 
 const trustBadges = [
   { icon: Leaf, title: "100% Natural & Pure" },
@@ -123,8 +125,7 @@ export default function Home() {
       </section>
 
       {/* Bestsellers */}
-      <section className="py-12 sm:py-16 lg:py-24 bg-background">
-        <div className="container mx-auto px-4 lg:px-8">
+      <SectionContainer>
           <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 sm:mb-12 gap-4">
             <div>
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-serif font-bold text-foreground mb-2">Our Bestsellers</h2>
@@ -146,12 +147,10 @@ export default function Home() {
               <ProductCard key={product.id} product={product} index={index} />
             ))}
           </div>
-        </div>
-      </section>
+      </SectionContainer>
 
       {/* Why OrgaEarth */}
-      <section className="py-12 sm:py-16 lg:py-24 bg-muted/40">
-        <div className="container mx-auto px-4 lg:px-8 text-center">
+      <SectionContainer background="bg-muted/40" className="text-center">
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-serif font-bold text-foreground mb-3">Why Choose OrgaEarth?</h2>
           <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto mb-10 sm:mb-14 leading-relaxed">
             We believe everyone deserves access to pure, honest nutrition — at any age, for every lifestyle.
@@ -177,12 +176,10 @@ export default function Home() {
                 iconClass: "bg-secondary/10 text-secondary",
               },
             ].map((item, i) => (
-              <motion.div
+              <AnimatedCard
                 key={i}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.12 }}
+                index={i}
+                delay={i * 0.12}
                 className="bg-card rounded-2xl p-6 sm:p-8 shadow-sm border border-card-border text-left"
               >
                 <div className={`inline-flex items-center justify-center w-12 h-12 rounded-full mb-4 ${item.iconClass}`}>
@@ -190,11 +187,10 @@ export default function Home() {
                 </div>
                 <h3 className="font-serif text-xl font-semibold text-foreground mb-2">{item.title}</h3>
                 <p className="text-muted-foreground text-base leading-relaxed">{item.desc}</p>
-              </motion.div>
+              </AnimatedCard>
             ))}
           </div>
-        </div>
-      </section>
+      </SectionContainer>
 
       {/* CTA Banner */}
       <section className="py-12 sm:py-14 bg-primary text-primary-foreground">

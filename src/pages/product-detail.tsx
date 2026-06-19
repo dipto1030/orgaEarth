@@ -1,12 +1,15 @@
 import { useParams } from "wouter";
 import { products } from "@/lib/data";
 import { useCart } from "@/components/cart-context";
-import { Star, ShieldCheck, Leaf, Package, Minus, Plus, ShoppingCart, ArrowLeft } from "lucide-react";
+import { ShieldCheck, Leaf, Package, Minus, Plus, ShoppingCart, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Link } from "wouter";
 import NotFound from "./not-found";
+import { StarRating } from "@/components/star-rating";
+import { formatPrice } from "@/lib/utils";
+import { PageContainer } from "@/components/page-container";
 
 export default function ProductDetail() {
   const { slug } = useParams();
@@ -24,8 +27,7 @@ export default function ProductDetail() {
   };
 
   return (
-    <div className="bg-background min-h-screen py-6 sm:py-10 lg:py-16">
-      <div className="container mx-auto px-4 lg:px-8">
+    <PageContainer className="py-6 sm:py-10 lg:py-16">
 
         {/* Back link */}
         <Link href="/products" className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors text-sm font-medium mb-6 sm:mb-8">
@@ -61,21 +63,12 @@ export default function ProductDetail() {
                 {product.name}
               </h1>
               <div className="flex flex-wrap items-center gap-3 mb-3">
-                <div className="flex items-center gap-1">
-                  {[...Array(5)].map((_, i) => (
-                    <Star
-                      key={i}
-                      size={18}
-                      className={i < Math.floor(product.rating) ? "text-accent fill-accent" : "text-muted-foreground"}
-                    />
-                  ))}
-                  <span className="text-sm font-medium ml-1 text-muted-foreground">{product.rating} ({product.reviews} reviews)</span>
-                </div>
+                <StarRating rating={product.rating} size={18} showCount reviewCount={product.reviews} />
                 <span className="px-3 py-1 bg-primary/10 text-primary text-xs font-semibold rounded-full">
                   {product.weight}
                 </span>
               </div>
-              <p className="text-3xl font-bold text-foreground">£{product.price.toFixed(2)}</p>
+              <p className="text-3xl font-bold text-foreground">{formatPrice(product.price)}</p>
             </div>
 
             <p className="text-base sm:text-lg text-muted-foreground mb-6 leading-relaxed">
@@ -116,7 +109,7 @@ export default function ProductDetail() {
                 data-testid={`button-add-cart-detail-${product.slug}`}
               >
                 <ShoppingCart size={20} />
-                Add to Cart — £{(product.price * quantity).toFixed(2)}
+                Add to Cart — {formatPrice(product.price * quantity)}
               </Button>
             </div>
 
@@ -150,7 +143,6 @@ export default function ProductDetail() {
             </div>
           </motion.div>
         </div>
-      </div>
-    </div>
+    </PageContainer>
   );
 }
